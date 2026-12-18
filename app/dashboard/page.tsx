@@ -21,7 +21,7 @@ export default function DashboardPage() {
   const customers = useMemo(() => initialCustomers.filter(c => c.name.includes(query) || c.phone.includes(query)), [query]);
   return <main className="dash-shell" dir="rtl">
     <aside className={`dash-sidebar ${menuOpen ? "sidebar-open" : ""}`}>
-      <Link className="brand dash-brand" href="/"><span className="brand-mark"><WalletCards size={21}/></span><span>WAFILO</span></a>
+      <Link className="brand dash-brand" href="/"><span className="brand-mark"><WalletCards size={21}/></span><span>WAFILO</span></Link>
       <div className="workspace"><span className="workspace-icon"><Store size={18}/></span><span><b>متجري التجريبي</b><small>الباقة المجانية التجريبية</small></span><ChevronDown size={15}/></div>
       <small className="side-caption">القائمة الرئيسية</small>
       <nav className="dash-nav">{nav.map(item => <button key={item.label} className={active === item.label ? "selected" : ""} onClick={() => {setActive(item.label);setNotice(item.label === "نظرة عامة" ? "" : "هذه الصفحة ضمن واجهات الإصدار القادم.");}}><item.icon size={18}/>{item.label}{item.label === "العملاء" && <span className="nav-count">24</span>}</button>)}</nav>
