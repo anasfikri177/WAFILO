@@ -76,7 +76,7 @@ export default function AuthPage() {
   return (
     <main className="auth-shell" dir="rtl">
       <section className="auth-brand-panel">
-        <Link className="brand auth-brand" href="/"><span className="brand-mark"><WalletCards size={22}/></span><span>WAFILO</span></a>
+        <Link className="brand auth-brand" href="/"><span className="brand-mark"><WalletCards size={22}/></span><span>WAFILO</span></Link>
         <div className="auth-brand-copy"><span className="auth-kicker">ولاء يدوم، وعملاء يعودون</span><h1>كل زيارة<br/><em>تستاهل مكافأة.</em></h1><p>ابدأ برنامج ولاء رقمي بسيط واحترافي، وخلي علاقتك مع عملائك تكبر مع كل زيارة.</p></div>
         <span className="auth-footnote">WAFILO · منصة الولاء الرقمية للأعمال</span>
       </section>
