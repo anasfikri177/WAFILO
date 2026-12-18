@@ -106,7 +106,10 @@ export default function AuthPage() {
     } catch (err) {
       const raw = err instanceof Error ? err.message : "";
       setError(friendlyAuthError(raw));
-      if (raw.toLowerCase().includes("email not confirmed") || raw.toLowerCase().includes("rate limit") || raw.toLowerCase().includes("too many requests")) {\n        setShowResend(true);\n        setCooldown(60);\n      }
+      if (raw.toLowerCase().includes("email not confirmed") || raw.toLowerCase().includes("rate limit") || raw.toLowerCase().includes("too many requests")) {
+        setShowResend(true);
+        setCooldown(60);
+      }
     } finally {
       setBusy(false);
     }
