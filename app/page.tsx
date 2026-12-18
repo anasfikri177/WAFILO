@@ -25,7 +25,7 @@ export default function Home() {
       <header className="site-header container">
         <a className="brand" href="#" aria-label="WAFILO"><span className="brand-mark"><WalletCards size={22} /></span><span>WAFILO</span></a>
         <nav className="nav-links"><a href="#features">المميزات</a><a href="#how">كيف يعمل؟</a><a href="#businesses">الأنشطة</a></nav>
-        <div className="header-actions"><a className="login-link" href="#contact">تواصل معنا</a><a className="button button-dark button-small" href="#contact">ابدأ الآن <ArrowUpLeft size={15} /></a></div>
+        <div className="header-actions"><a className="login-link" href="#contact">تواصل معنا</a><a className="button button-dark button-small" href="/auth">ابدأ الآن <ArrowUpLeft size={15} /></a></div>
       </header>
 
       <section className="hero container">
@@ -33,7 +33,7 @@ export default function Home() {
           <div className="eyebrow"><span className="eyebrow-dot" /> منصة الولاء الرقمية للأعمال الطموحة</div>
           <h1>خلّي عملاءك<br /><span>يرجعوا ليك</span> ديما.</h1>
           <p className="hero-description">حوّل كل زيارة إلى علاقة دائمة. أنشئ بطاقة ولاء رقمية، كافئ عملاءك، واكتشف فرصاً جديدة لنمو نشاطك — بكل بساطة.</p>
-          <div className="hero-actions"><a className="button button-primary" href="#contact">ابدأ برنامج الولاء <ArrowLeft size={17} /></a><a className="text-link" href="#how">اكتشف كيف يعمل <span>←</span></a></div>
+          <div className="hero-actions"><a className="button button-primary" href="/auth">ابدأ برنامج الولاء <ArrowLeft size={17} /></a><a className="text-link" href="#how">اكتشف كيف يعمل <span>←</span></a></div>
           <div className="hero-proof"><div className="avatar-stack"><span>م</span><span>س</span><span>ي</span><span>+</span></div><div><strong>علاقة أقوى مع كل زيارة</strong><small>تجربة سهلة للتاجر والعميل</small></div></div>
         </div>
 
@@ -61,9 +61,9 @@ export default function Home() {
 
       <section className="how-section" id="how"><div className="container how-layout"><div className="how-intro"><div className="eyebrow">بداية بسيطة، أثر كبير</div><h2>ثلاث خطوات.<br /><span>وعلاقة تدوم.</span></h2><p>ما تحتاجش تجهيزات معقدة ولا تطبيق خاص بالزبون. WAFILO يخلي البداية سهلة.</p><a className="button button-dark" href="#contact">اكتشف WAFILO <ArrowLeft size={16} /></a></div><div className="steps-list">{steps.map(step => <article className="step" key={step.number}><span className="step-number">{step.number}</span><div><h3>{step.title}</h3><p>{step.text}</p></div><ArrowUpLeft className="step-arrow" size={19} /></article>)}</div></div></section>
 
-      <section className="business-section container" id="businesses"><div className="business-panel"><div><div className="eyebrow eyebrow-light">لكل نشاط قصته</div><h2>نشاطك مختلف.<br />وبرنامج الولاء خاصّك.</h2><p>سواء كنت كتسير صالوناً أو مقهى أو متجراً، صمّم تجربة تناسب زبناءك وطريقة خدمتك.</p><a className="button button-white" href="#contact">خلينا نبدأو <ArrowLeft size={16} /></a></div><div className="business-orbit"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit-center"><WalletCards size={35} /></div><span className="orbit-icon orbit-a"><Store size={20} /></span><span className="orbit-icon orbit-b"><Gift size={20} /></span><span className="orbit-icon orbit-c"><Users size={20} /></span><span className="orbit-icon orbit-d"><Sparkles size={20} /></span></div></div></section>
+      <section className="business-section container" id="businesses"><div className="business-panel"><div><div className="eyebrow eyebrow-light">لكل نشاط قصته</div><h2>نشاطك مختلف.<br />وبرنامج الولاء خاصّك.</h2><p>سواء كنت كتسير صالوناً أو مقهى أو متجراً، صمّم تجربة تناسب زبناءك وطريقة خدمتك.</p><a className="button button-white" href="/auth">خلينا نبدأو <ArrowLeft size={16} /></a></div><div className="business-orbit"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit-center"><WalletCards size={35} /></div><span className="orbit-icon orbit-a"><Store size={20} /></span><span className="orbit-icon orbit-b"><Gift size={20} /></span><span className="orbit-icon orbit-c"><Users size={20} /></span><span className="orbit-icon orbit-d"><Sparkles size={20} /></span></div></div></section>
 
-      <section className="cta-section container" id="contact"><div className="cta-card"><div className="cta-spark"><Sparkles size={22} /></div><h2>مستعد تقوّي العلاقة مع زبناءك؟</h2><p>WAFILO كيبدا معاك خطوة بخطوة. تواصل معنا باش تكون من أوائل التجار.</p><a className="button button-primary" href="mailto:hello@wafilo.com?subject=WAFILO%20Early%20Access">طلب الانضمام المبكر <ArrowLeft size={17} /></a><small>الانضمام المبكر — التفاصيل والأسعار قيد الإعداد</small></div></section>
+      <section className="cta-section container" id="contact"><div className="cta-card"><div className="cta-spark"><Sparkles size={22} /></div><h2>مستعد تقوّي العلاقة مع زبناءك؟</h2><p>WAFILO كيبدا معاك خطوة بخطوة. تواصل معنا باش تكون من أوائل التجار.</p><a className="button button-primary" href="/auth">إنشاء حساب مجاني <ArrowLeft size={17} /></a><small>أنشئ حسابك وابدأ إعداد برنامج الولاء الخاص بنشاطك</small></div></section>
 
       <footer className="site-footer"><div className="container footer-inner"><a className="brand footer-brand" href="#"><span className="brand-mark"><WalletCards size={20} /></span><span>WAFILO</span></a><span>ولاء يدوم، وعملاء يعودون.</span><span>© {new Date().getFullYear()} WAFILO. جميع الحقوق محفوظة.</span></div></footer>
     </main>
