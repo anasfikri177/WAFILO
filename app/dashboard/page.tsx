@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Activity, ArrowUpLeft, Gift, LayoutDashboard, LogOut, Menu, Plus,
-  RefreshCw, Search, Store, Users, WalletCards, X, CheckCircle2,
+  RefreshCw, Search, Store, Users, WalletCards, X, CheckCircle2, QrCode,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import "./dashboard.css";
