@@ -106,7 +106,7 @@ export default function AuthPage() {
     } catch (err) {
       const raw = err instanceof Error ? err.message : "";
       setError(friendlyAuthError(raw));
-      if (raw.toLowerCase().includes("email not confirmed")) setShowResend(true);
+      if (raw.toLowerCase().includes("email not confirmed") || raw.toLowerCase().includes("rate limit") || raw.toLowerCase().includes("too many requests")) {\n        setShowResend(true);\n        setCooldown(60);\n      }
     } finally {
       setBusy(false);
     }
@@ -176,7 +176,7 @@ export default function AuthPage() {
             {mode === "signup" && <><label>الاسم الكامل<input required autoComplete="name" value={name} onChange={e=>setName(e.target.value)} placeholder="مثلاً: أمين العلوي"/></label><label>اسم النشاط التجاري<input required minLength={2} value={business} onChange={e=>setBusiness(e.target.value)} placeholder="مثلاً: مقهى الأمل"/></label></>}
             <label>البريد الإلكتروني<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com"/></label>
             <label>كلمة المرور<span className="password-wrap"><input required minLength={8} type={showPassword ? "text" : "password"} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder="8 أحرف على الأقل"/><button type="button" aria-label="إظهار كلمة المرور" onClick={()=>setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></span></label>
-            {mode === "login" && <button type="button" className="auth-text-action" onClick={requestPasswordReset} disabled={busy}><KeyRound size={15}/> نسيت كلمة المرور؟ أرسل رابط الاسترجاع</button>}
+            {mode === "login" && <button type="button" className="auth-text-action" onClick={requestPasswordReset} disabled={busy || cooldown > 0}><KeyRound size={15}/> {cooldown > 0 ? `انتظر ${cooldown} ثانية قبل طلب رسالة أخرى` : "نسيت كلمة المرور؟ أرسل رابط الاسترجاع"}</button>}
             {error && <p className="auth-alert error" role="alert">{error}</p>}
             {message && <p className="auth-alert success" role="status">{message}</p>}
             {showResend && <button type="button" className="auth-secondary-action" onClick={resendConfirmation} disabled={busy || cooldown > 0}><MailCheck size={16}/>{cooldown > 0 ? `إعادة الإرسال بعد ${cooldown} ثانية` : "إعادة إرسال رسالة التأكيد"}</button>}
