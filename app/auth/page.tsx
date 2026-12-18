@@ -44,7 +44,7 @@ export default function AuthPage() {
           password,
           options: {
             emailRedirectTo: `${window.location.origin}/auth/callback`,
-            data: { full_name: name.trim() },
+            data: { full_name: name.trim(), business_name: business.trim() },
           },
         });
         if (signUpError) throw signUpError;
