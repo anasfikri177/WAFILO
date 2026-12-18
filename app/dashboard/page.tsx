@@ -17,7 +17,7 @@ type Customer = {
   phone: string | null;
   email: string | null;
   created_at: string;
-  loyalty_cards: { id: string; stamp_count: number; program_id: string }[];
+  loyalty_cards: { id: string; stamp_count: number; program_id: string; public_token: string }[];
 };
 type Program = {
   id: string;
@@ -100,7 +100,7 @@ export default function DashboardPage() {
 
         const [orgResult, customersResult, programResult, customerCount, cardCount, stampRows, redemptionRows] = await Promise.all([
           supabase.from("organizations").select("name").eq("id", currentOrgId).single(),
-          supabase.from("customers").select("id,full_name,phone,email,created_at,loyalty_cards(id,stamp_count,program_id)").eq("organization_id", currentOrgId).order("created_at", { ascending: false }).limit(100),
+          supabase.from("customers").select("id,full_name,phone,email,created_at,loyalty_cards(id,stamp_count,program_id,public_token)").eq("organization_id", currentOrgId).order("created_at", { ascending: false }).limit(100),
           supabase.from("loyalty_programs").select("id,name,stamps_required,reward_description,status").eq("organization_id", currentOrgId).eq("status", "active").order("created_at", { ascending: false }).limit(1).maybeSingle(),
           supabase.from("customers").select("id", { count: "exact", head: true }).eq("organization_id", currentOrgId),
           supabase.from("loyalty_cards").select("id", { count: "exact", head: true }).eq("organization_id", currentOrgId),
@@ -304,6 +304,6 @@ function CustomerTable({ customers, program, busy, onStamp, onRedeem }: {
   if (!customers.length) return <div className="dash-empty"><Users size={25}/><b>لا يوجد عملاء بعد</b><span>أضف أول عميل لتبدأ في تسجيل الزيارات.</span></div>;
   return <div className="table-wrap"><table><thead><tr><th>العميل</th><th>الهاتف</th><th>الطوابع</th><th>الإجراء</th></tr></thead><tbody>{customers.map(customer => {
     const card = customer.loyalty_cards?.[0];
-    return <tr key={customer.id}><td><div className="customer-name"><span className="customer-avatar mint">{customer.full_name.slice(0,1)}</span><span><b>{customer.full_name}</b><small>{customer.email || "عميل WAFILO"}</small></span></div></td><td>{customer.phone || "—"}</td><td>{card ? `${card.stamp_count} / ${program?.stamps_required ?? "—"}` : "بدون بطاقة"}</td><td><div className="customer-row-actions">{card && <><button disabled={busy} onClick={() => onStamp(card.id)}>+ طابع</button><button disabled={busy || !program || card.stamp_count < program.stamps_required} onClick={() => onRedeem(card.id)}>استبدال</button></>}</div></td></tr>;
+    return <tr key={customer.id}><td><div className="customer-name"><span className="customer-avatar mint">{customer.full_name.slice(0,1)}</span><span><b>{customer.full_name}</b><small>{customer.email || "عميل WAFILO"}</small></span></div></td><td>{customer.phone || "—"}</td><td>{card ? `${card.stamp_count} / ${program?.stamps_required ?? "—"}` : "بدون بطاقة"}</td><td><div className="customer-row-actions">{card && <><a href={`/card/${card.public_token}`} target="_blank" rel="noreferrer" aria-label="فتح بطاقة QR" title="بطاقة الزبون"><QrCode size={17}/></a><button disabled={busy} onClick={() => onStamp(card.id)}>+ طابع</button><button disabled={busy || !program || card.stamp_count < program.stamps_required} onClick={() => onRedeem(card.id)}>استبدال</button></>}</div></td></tr>;
   })}</tbody></table></div>;
 }
