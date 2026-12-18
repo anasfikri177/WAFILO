@@ -1,8 +1,9 @@
-import "./dashboard.css";
 "use client";
 
+import "./dashboard.css";
+
 import { useMemo, useState } from "react";
-import { Activity, ArrowDownRight, ArrowUpLeft, Bell, CalendarDays, ChevronDown, CircleHelp, Gift, LayoutDashboard, LogOut, Menu, MoreHorizontal, Plus, QrCode, Search, Settings, ShieldCheck, Sparkles, Store, Users, WalletCards, X } from "lucide-react";
+import { Activity, ArrowUpLeft, Bell, ChevronDown, CircleHelp, Gift, LayoutDashboard, Menu, MoreHorizontal, Plus, QrCode, Search, Settings, ShieldCheck, Sparkles, Store, Users, WalletCards, X } from "lucide-react";
 
 const initialCustomers = [
   { name: "سارة العلوي", phone: "06 •• •• 42 18", visits: 9, points: 90, status: "عميل وفيّ", color: "mint" },
