@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { ArrowLeft, Eye, EyeOff, WalletCards } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import "./auth.css";
@@ -75,13 +76,13 @@ export default function AuthPage() {
   return (
     <main className="auth-shell" dir="rtl">
       <section className="auth-brand-panel">
-        <a className="brand auth-brand" href="/"><span className="brand-mark"><WalletCards size={22}/></span><span>WAFILO</span></a>
+        <Link className="brand auth-brand" href="/"><span className="brand-mark"><WalletCards size={22}/></span><span>WAFILO</span></a>
         <div className="auth-brand-copy"><span className="auth-kicker">ولاء يدوم، وعملاء يعودون</span><h1>كل زيارة<br/><em>تستاهل مكافأة.</em></h1><p>ابدأ برنامج ولاء رقمي بسيط واحترافي، وخلي علاقتك مع عملائك تكبر مع كل زيارة.</p></div>
         <span className="auth-footnote">WAFILO · منصة الولاء الرقمية للأعمال</span>
       </section>
       <section className="auth-form-panel">
         <div className="auth-form-wrap">
-          <a className="auth-back" href="/"><ArrowLeft size={16}/> العودة للرئيسية</a>
+          <Link className="auth-back" href="/"><ArrowLeft size={16}/> العودة للرئيسية</Link>
           <div className="auth-heading"><span className="auth-kicker">مرحباً بك في WAFILO</span><h2>{mode === "signup" ? "أنشئ حساب نشاطك" : "سجّل الدخول"}</h2><p>{mode === "signup" ? "ابدأ ببناء علاقات أقوى مع زبائنك." : "أدخل بياناتك للعودة إلى مساحة عملك."}</p></div>
           <div className="auth-tabs"><button type="button" className={mode === "signup" ? "active" : ""} onClick={() => {setMode("signup");setError("");setMessage("");}}>حساب جديد</button><button type="button" className={mode === "login" ? "active" : ""} onClick={() => {setMode("login");setError("");setMessage("");}}>تسجيل الدخول</button></div>
           <form className="auth-form" onSubmit={submit}>
